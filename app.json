@@ -35,6 +35,15 @@
             "imageWidth": 76
           }
         }
+      ],
+      "@sentry/react-native",
+      [
+        "@sentry/react-native/expo",
+        {
+          "url": "https://sentry.io/",
+          "project": "simo-food",
+          "organization": "simo-xl"
+        }
       ]
     ],
     "experiments": {

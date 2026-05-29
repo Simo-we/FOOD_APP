@@ -1,10 +1,15 @@
     import CartButton from "@/components/CartButton";
-import { images, offers } from "@/constants";
-import cn from "clsx";
+
+
 import { Fragment } from "react";
-import { FlatList, Image, Pressable, Text, TouchableOpacity, View } from "react-native";
+import { Button, FlatList, Image, Pressable, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import '../global.css';
+import cn from "clsx";
+
+
+import * as Sentry from '@sentry/react-native';
+import { images, offers } from "@/constants";
 
 
 
@@ -28,6 +33,13 @@ import '../global.css';
 
           </View>
         }
+        ListFooterComponent={() => (
+          <Button
+            title='View All Offers'
+            onPress={() => { Sentry.captureException(new Error('first error'))}}
+          
+          />
+        )}
         renderItem={({ item, index }) => {
           const isEven: boolean = index % 2 === 0;
           return (
